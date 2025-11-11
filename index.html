@@ -20,136 +20,125 @@
 
         <main class="app-main">
             <div class="main-container">
-                <!-- Left Panel: Controls -->
-                <aside class="controls-panel">
-                    <div class="panel-header">
-                        <h2>Customize</h2>
+                <!-- Left Sidebar: Templates Gallery -->
+                <aside class="templates-sidebar">
+                    <div class="sidebar-header">
+                        <h2>Templates</h2>
                     </div>
-                    
-                    <div class="controls-content">
-                        <!-- Template Gallery -->
-                        <section class="control-section">
-                            <label class="section-label">Template Gallery</label>
-                            <div id="templateGallery" class="template-gallery">
-                                <!-- Templates will be loaded dynamically -->
-                            </div>
-                        </section>
-
-                        <!-- Divider -->
-                        <div class="section-divider">
-                            <span class="divider-text">OR</span>
+                    <div class="sidebar-content">
+                        <div id="templateGallery" class="template-gallery">
+                            <!-- Templates will be loaded dynamically -->
                         </div>
-
-                        <!-- Image Upload -->
-                        <section class="control-section">
-                            <label for="imageInput" class="upload-area">
-                                <div class="upload-icon">📷</div>
-                                <div class="upload-text">
-                                    <span class="upload-primary">Upload Your Own Image</span>
-                                    <span class="upload-secondary">PNG, JPG, or GIF</span>
-                                </div>
-                                <input type="file" id="imageInput" accept="image/*">
-                            </label>
-                        </section>
-
-                        <!-- Text Inputs Container -->
-                        <section class="control-section">
-                            <label class="section-label">Text Overlays</label>
-                            <div id="textInputsContainer">
-                                <!-- Text sections will be added dynamically -->
-                            </div>
-                            <button id="addTextBtn" class="add-text-btn">
-                                <span class="btn-icon">➕</span>
-                                <span class="btn-text">Add another text</span>
-                            </button>
-                        </section>
-
-                        <!-- Sticker Size -->
-                        <section class="control-section">
-                            <label for="sizeSelect" class="section-label">Sticker Size</label>
-                            <div class="select-wrapper">
-                                <select id="sizeSelect" class="custom-select">
-                                    <option value="whatsapp">WhatsApp (512×512)</option>
-                                    <option value="instagram">Instagram Stories (1080×1920)</option>
-                                </select>
-                            </div>
-                        </section>
-
-                        <!-- Font Controls -->
-                        <section class="control-section">
-                            <label for="fontFamilySelect" class="section-label">Font Family</label>
-                            <div class="select-wrapper">
-                                <select id="fontFamilySelect" class="custom-select">
-                                    <option value="Arial">Arial</option>
-                                    <option value="Helvetica">Helvetica</option>
-                                    <option value="Times New Roman">Times New Roman</option>
-                                    <option value="Courier New">Courier New</option>
-                                    <option value="Verdana">Verdana</option>
-                                    <option value="Georgia">Georgia</option>
-                                    <option value="Palatino">Palatino</option>
-                                    <option value="Comic Sans MS">Comic Sans MS</option>
-                                    <option value="Impact">Impact</option>
-                                    <option value="Trebuchet MS">Trebuchet MS</option>
-                                </select>
-                            </div>
-                        </section>
-
-                        <!-- Font Size -->
-                        <section class="control-section">
-                            <div class="slider-group">
-                                <label for="fontSizeInput" class="section-label">
-                                    Font Size: <span id="fontSizeValue" class="value-display">40</span>
-                                </label>
-                                <input type="range" id="fontSizeInput" class="slider" min="20" max="100" value="40">
-                            </div>
-                        </section>
-
-                        <!-- Text Color -->
-                        <section class="control-section">
-                            <label for="textColorInput" class="section-label">Text Color</label>
-                            <div class="color-picker-wrapper">
-                                <input type="color" id="textColorInput" class="color-picker" value="#ffffff">
-                                <span class="color-preview" id="colorPreview">#ffffff</span>
-                            </div>
-                        </section>
-
-                        <!-- Border Thickness -->
-                        <section class="control-section">
-                            <div class="slider-group">
-                                <label for="borderThicknessInput" class="section-label">
-                                    Border Thickness: <span id="borderThicknessValue" class="value-display">4</span>
-                                </label>
-                                <input type="range" id="borderThicknessInput" class="slider" min="1" max="20" value="4">
-                            </div>
-                        </section>
-
-                        <!-- Download Button -->
-                        <section class="control-section">
-                            <button id="downloadBtn" class="download-btn" disabled>
-                                <span class="btn-icon">⬇️</span>
-                                <span class="btn-text">Download Sticker</span>
-                            </button>
-                        </section>
                     </div>
                 </aside>
 
-                <!-- Right Panel: Canvas Preview -->
-                <section class="preview-panel">
-                    <div class="preview-header">
-                        <h2>Preview</h2>
-                        <p class="preview-hint">Drag text to reposition</p>
-                    </div>
-                    <div class="canvas-wrapper">
-                        <canvas id="canvas"></canvas>
-                        <div class="canvas-placeholder">
-                            <div class="placeholder-content">
-                                <div class="placeholder-icon">🎨</div>
-                                <p class="placeholder-text">Upload an image to get started</p>
-                                <p class="placeholder-subtext">Your sticker will appear here</p>
+                <!-- Right Panel: Image Upload/View and Controls -->
+                <div class="right-panel">
+                    <!-- Image Upload/View Area -->
+                    <section class="image-panel">
+                        <div class="image-wrapper">
+                            <canvas id="canvas"></canvas>
+                            <div class="canvas-placeholder">
+                                <label for="imageInput" class="upload-area">
+                                    <div class="upload-icon">📷</div>
+                                    <div class="upload-text">
+                                        <span class="upload-primary">Upload Your Own Image</span>
+                                        <span class="upload-secondary">PNG, JPG, or GIF</span>
+                                    </div>
+                                    <input type="file" id="imageInput" accept="image/*">
+                                </label>
                             </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
+
+                    <!-- Controls Panel -->
+                    <aside class="controls-panel">
+                        <div class="panel-header">
+                            <h2>Customize</h2>
+                        </div>
+                        
+                        <div class="controls-content">
+                            <!-- Text Inputs Container -->
+                            <section class="control-section">
+                                <label class="section-label">Text Overlays</label>
+                                <div class="text-input-group">
+                                    <input type="text" id="textInput" class="text-input" placeholder="Type your text and press Enter...">
+                                    <button type="button" id="insertTextBtn" class="insert-text-btn">Insert</button>
+                                </div>
+                                <div id="addedTextsContainer" class="added-texts-container">
+                                    <!-- Added text items will appear here -->
+                                </div>
+                            </section>
+
+                            <!-- Sticker Size -->
+                            <section class="control-section">
+                                <label for="sizeSelect" class="section-label">Sticker Size</label>
+                                <div class="select-wrapper">
+                                    <select id="sizeSelect" class="custom-select">
+                                        <option value="whatsapp">WhatsApp (512×512)</option>
+                                        <option value="instagram">Instagram Stories (1080×1920)</option>
+                                    </select>
+                                </div>
+                            </section>
+
+                            <!-- Font Controls -->
+                            <section class="control-section">
+                                <label for="fontFamilySelect" class="section-label">Font Family</label>
+                                <div class="select-wrapper">
+                                    <select id="fontFamilySelect" class="custom-select">
+                                        <option value="Arial">Arial</option>
+                                        <option value="Helvetica">Helvetica</option>
+                                        <option value="Times New Roman">Times New Roman</option>
+                                        <option value="Courier New">Courier New</option>
+                                        <option value="Verdana">Verdana</option>
+                                        <option value="Georgia">Georgia</option>
+                                        <option value="Palatino">Palatino</option>
+                                        <option value="Comic Sans MS">Comic Sans MS</option>
+                                        <option value="Impact">Impact</option>
+                                        <option value="Trebuchet MS">Trebuchet MS</option>
+                                    </select>
+                                </div>
+                            </section>
+
+                            <!-- Font Size -->
+                            <section class="control-section">
+                                <div class="slider-group">
+                                    <label for="fontSizeInput" class="section-label">
+                                        Font Size: <span id="fontSizeValue" class="value-display">40</span>
+                                    </label>
+                                    <input type="range" id="fontSizeInput" class="slider" min="20" max="100" value="40">
+                                </div>
+                            </section>
+
+                            <!-- Text Color -->
+                            <section class="control-section">
+                                <label for="textColorInput" class="section-label">Text Color</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="textColorInput" class="color-picker" value="#ffffff">
+                                    <span class="color-preview" id="colorPreview">#ffffff</span>
+                                </div>
+                            </section>
+
+                            <!-- Border Thickness -->
+                            <section class="control-section">
+                                <div class="slider-group">
+                                    <label for="borderThicknessInput" class="section-label">
+                                        Border Thickness: <span id="borderThicknessValue" class="value-display">4</span>
+                                    </label>
+                                    <input type="range" id="borderThicknessInput" class="slider" min="1" max="20" value="4">
+                                </div>
+                            </section>
+
+                            <!-- Download Button -->
+                            <section class="control-section">
+                                <button id="downloadBtn" class="download-btn" disabled>
+                                    <span class="btn-icon">⬇️</span>
+                                    <span class="btn-text">Download Sticker</span>
+                                </button>
+                            </section>
+                        </div>
+                    </aside>
+                </div>
             </div>
         </main>
     </div>

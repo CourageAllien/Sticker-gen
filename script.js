@@ -15,8 +15,9 @@ const borderThicknessValue = document.getElementById('borderThicknessValue');
 const downloadBtn = document.getElementById('downloadBtn');
 const canvasPlaceholder = document.querySelector('.canvas-placeholder');
 const templateGallery = document.getElementById('templateGallery');
-const textInputsContainer = document.getElementById('textInputsContainer');
-const addTextBtn = document.getElementById('addTextBtn');
+const textInput = document.getElementById('textInput');
+const insertTextBtn = document.getElementById('insertTextBtn');
+const addedTextsContainer = document.getElementById('addedTextsContainer');
 
 // State
 let originalImage = null;
@@ -90,12 +91,15 @@ borderThicknessInput.addEventListener('input', (e) => {
 });
 
 // Function to create a new text object
-function createTextObject() {
+function createTextObject(initialText = '') {
     const textId = `text-${textIdCounter++}`;
     return {
         id: textId,
-        text: '',
-        position: { x: 0, y: 0 },
+        text: initialText,
+        position: {
+            x: originalImage ? canvas.width / 2 : 0,
+            y: originalImage ? canvas.height / 2 : 0
+        },
         fontSize: defaultFontSize,
         fontFamily: defaultFontFamily,
         color: defaultTextColor,
@@ -103,87 +107,106 @@ function createTextObject() {
     };
 }
 
-// Function to create a text input section HTML
-function createTextSectionHTML(textObj) {
-    return `
-        <div class="text-section" data-text-id="${textObj.id}">
-            <div class="text-section-header">
-                <label class="text-section-label">Text ${texts.indexOf(textObj) + 1}</label>
-                ${texts.length > 1 ? `<button type="button" class="remove-text-btn" data-text-id="${textObj.id}" title="Remove text">×</button>` : ''}
-            </div>
-            <input type="text" class="text-input" data-text-id="${textObj.id}" placeholder="Enter your text here..." value="${textObj.text}">
-        </div>
-    `;
-}
-
-// Function to add a new text section
-function addTextSection() {
-    const textObj = createTextObject();
-    // Initialize position to center of canvas if image is loaded
-    if (originalImage) {
-        textObj.position = {
-            x: canvas.width / 2,
-            y: canvas.height / 2
-        };
-    }
-    texts.push(textObj);
-    renderTextSections();
-    if (originalImage) {
-        drawCanvas();
-    }
-}
-
-// Function to remove a text section
-function removeTextSection(textId) {
-    texts = texts.filter(t => t.id !== textId);
-    renderTextSections();
-    if (originalImage) {
-        drawCanvas();
-    }
-}
-
-// Function to render all text sections
-function renderTextSections() {
-    textInputsContainer.innerHTML = '';
-    texts.forEach((textObj, index) => {
-        const sectionHTML = createTextSectionHTML(textObj);
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = sectionHTML;
-        const section = tempDiv.firstElementChild;
-        textInputsContainer.appendChild(section);
-    });
+// Function to add text overlay
+function addTextOverlay() {
+    const textValue = textInput.value.trim();
+    if (!textValue) return; // Don't add empty text
     
-    // Attach event listeners to all text inputs and controls
-    attachTextEventListeners();
+    const textObj = createTextObject(textValue);
+    texts.push(textObj);
+    
+    // Clear the input field and focus for next input
+    textInput.value = '';
+    textInput.focus();
+    
+    // Render added texts list
+    renderAddedTexts();
+    
+    // Update canvas if image is loaded
+    if (originalImage) {
+        drawCanvas();
+    }
 }
 
-// Function to attach event listeners to text inputs and controls
-function attachTextEventListeners() {
-    // Text input listeners
-    document.querySelectorAll('.text-input').forEach(input => {
-        const textId = input.dataset.textId;
-        input.addEventListener('input', (e) => {
-            const textObj = texts.find(t => t.id === textId);
-            if (textObj) {
-                textObj.text = e.target.value;
-                if (originalImage) {
-                    drawCanvas();
-                }
+// Function to remove a text overlay
+function removeTextOverlay(textId) {
+    texts = texts.filter(t => t.id !== textId);
+    renderAddedTexts();
+    if (originalImage) {
+        drawCanvas();
+    }
+}
+
+// Function to update the content of a text overlay
+function updateTextOverlay(textId, newText) {
+    const textObj = texts.find(t => t.id === textId);
+    if (textObj) {
+        textObj.text = newText;
+        if (originalImage) {
+            drawCanvas();
+        }
+    }
+}
+
+// Function to render the list of added texts
+function renderAddedTexts() {
+    addedTextsContainer.innerHTML = '';
+    
+    texts.forEach((textObj) => {
+        const textItem = document.createElement('div');
+        textItem.className = 'added-text-item';
+        textItem.dataset.textId = textObj.id;
+        
+        const textContent = document.createElement('span');
+        textContent.className = 'added-text-content';
+        textContent.textContent = textObj.text;
+        textContent.contentEditable = 'true';
+        textContent.setAttribute('role', 'textbox');
+        textContent.setAttribute('aria-label', 'Edit text overlay');
+        textContent.spellcheck = false;
+
+        textContent.addEventListener('input', (event) => {
+            updateTextOverlay(textObj.id, event.target.textContent);
+        });
+
+        textContent.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                textContent.blur();
             }
         });
-    });
-    
-    // Remove button listeners
-    document.querySelectorAll('.remove-text-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const textId = e.target.dataset.textId;
-            removeTextSection(textId);
+
+        textContent.addEventListener('blur', () => {
+            const trimmed = textContent.textContent.trim();
+            textContent.textContent = trimmed;
+            updateTextOverlay(textObj.id, trimmed);
         });
+        
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'remove-text-btn';
+        removeBtn.dataset.textId = textObj.id;
+        removeBtn.textContent = '×';
+        removeBtn.title = 'Remove text';
+        removeBtn.addEventListener('click', () => removeTextOverlay(textObj.id));
+        
+        textItem.appendChild(textContent);
+        textItem.appendChild(removeBtn);
+        addedTextsContainer.appendChild(textItem);
     });
 }
 
-// Add text button listener
-addTextBtn.addEventListener('click', addTextSection);
+// Event listeners for text input
+textInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        addTextOverlay();
+    }
+});
+
+insertTextBtn.addEventListener('click', () => {
+    addTextOverlay();
+});
 
 // Template images from Assets folder
 const templateImages = [
@@ -540,5 +563,4 @@ downloadBtn.addEventListener('click', () => {
     }, 'image/png');
 });
 
-// Initialize with one text section
-addTextSection();
+// No need to initialize with a text section - user will add texts as needed
